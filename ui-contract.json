@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "$defs": {
+    "algorithm": {
+      "type": "string",
+      "enum": ["waves", "ripples", "spiral", "patchwork"]
+    },
+    "palette": {
+      "type": "string",
+      "enum": ["garden", "ocean", "moon", "fruit"]
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["algorithm", "palette"],
+      "properties": {
+        "algorithm": { "$ref": "#/$defs/algorithm" },
+        "palette": { "$ref": "#/$defs/palette" }
+      },
+      "additionalProperties": false
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 192,
+      "maxItems": 192,
+      "items": {
+        "type": "string",
+        "enum": [
+          "🌱", "🌿", "🍀", "🌸", "🌻",
+          "💧", "🐚", "🐠", "🐬", "🌊",
+          "🌑", "🌒", "🌓", "🌔", "🌕",
+          "🍓", "🍊", "🍋", "🍏", "🫐"
+        ]
+      }
+    },
+    "generatedPiece": {
+      "type": "object",
+      "required": ["generatorVersion", "seed", "algorithm", "palette", "cells"],
+      "properties": {
+        "generatorVersion": { "type": "integer", "const": 1 },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "algorithm": { "$ref": "#/$defs/algorithm" },
+        "palette": { "$ref": "#/$defs/palette" },
+        "cells": { "$ref": "#/$defs/cells" }
+      },
+      "additionalProperties": false
+    },
+    "savedPiece": {
+      "type": "object",
+      "required": ["id", "generatorVersion", "seed", "algorithm", "palette", "cells"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "generatorVersion": { "type": "integer", "const": 1 },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "algorithm": { "$ref": "#/$defs/algorithm" },
+        "palette": { "$ref": "#/$defs/palette" },
+        "cells": { "$ref": "#/$defs/cells" }
+      },
+      "additionalProperties": false
+    },
+    "document": {
+      "type": "object",
+      "required": ["schemaVersion", "generatorVersion", "pieces"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "generatorVersion": { "type": "integer", "const": 1 },
+        "pieces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/savedPiece" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "requests": {
+    "emojart.read": {
+      "request": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "response": { "$ref": "#/$defs/document" }
+    },
+    "emojart.generate": {
+      "request": { "$ref": "#/$defs/recipe" },
+      "response": { "$ref": "#/$defs/generatedPiece" }
+    },
+    "emojart.save": {
+      "request": { "$ref": "#/$defs/recipe" },
+      "response": { "$ref": "#/$defs/savedPiece" }
+    }
+  },
+  "subscriptions": {}
+}

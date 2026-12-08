@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use teamarness_package_protocol::{Frame, FrameKind, JsonValue, MAX_IN_FLIGHT_EACH_DIRECTION};
+use cloudless_package_protocol::{Frame, FrameKind, JsonValue, MAX_IN_FLIGHT_EACH_DIRECTION};
 use tokio::sync::{Mutex, Semaphore, mpsc};
 use tokio::task::JoinHandle;
 

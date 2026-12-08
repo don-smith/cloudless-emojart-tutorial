@@ -1,8 +1,8 @@
 [workspace]
 members = [
     "backend",
-    "vendor/teamarness/package-protocol",
-    "vendor/teamarness/package-sdk",
+    "vendor/cloudless/package-protocol",
+    "vendor/cloudless/package-sdk",
 ]
 resolver = "3"
 

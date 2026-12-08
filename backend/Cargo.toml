@@ -1,5 +1,5 @@
 [package]
-name = "teamarness-generated-package-backend"
+name = "cloudless-generated-package-backend"
 version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
@@ -7,6 +7,6 @@ license.workspace = true
 
 [dependencies]
 serde_json.workspace = true
-teamarness-package-protocol = { path = "../vendor/teamarness/package-protocol" }
-teamarness-package-sdk = { path = "../vendor/teamarness/package-sdk" }
+cloudless-package-protocol = { path = "../vendor/cloudless/package-protocol" }
+cloudless-package-sdk = { path = "../vendor/cloudless/package-sdk" }
 tokio.workspace = true

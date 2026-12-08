@@ -1,4 +1,4 @@
-import type { PackageMountContext, PackageUnmount } from "@teamarness/package-ui-sdk";
+import type { PackageMountContext, PackageUnmount } from "@cloudless/package-ui-sdk";
 
 type Algorithm = "waves" | "ripples" | "spiral" | "patchwork";
 type Palette = "garden" | "ocean" | "moon" | "fruit";

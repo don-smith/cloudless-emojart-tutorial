@@ -3,7 +3,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use teamarness_generated_package_backend::{
+use cloudless_generated_package_backend::{
     Algorithm, CELL_COUNT, GENERATOR_VERSION, GeneratedBackend, Palette, Recipe,
 };
 

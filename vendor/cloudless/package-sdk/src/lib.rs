@@ -20,8 +20,8 @@ use std::pin::Pin;
 use std::sync::Arc;
 
 pub use capability::CapabilityClient;
+use cloudless_package_protocol::{Frame, JsonValue};
 pub use lifecycle::LifecycleOperation;
-use teamarness_package_protocol::{Frame, JsonValue};
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::sync::mpsc;
 
@@ -267,7 +267,7 @@ pub enum SdkError {
 }
 
 impl SdkError {
-    fn protocol(error: teamarness_package_protocol::ProtocolError) -> Self {
+    fn protocol(error: cloudless_package_protocol::ProtocolError) -> Self {
         Self::Protocol(error.code())
     }
 }

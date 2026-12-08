@@ -1,4 +1,4 @@
-use teamarness_package_protocol::{Frame, MAX_FRAME_BYTES, decode_frame};
+use cloudless_package_protocol::{Frame, MAX_FRAME_BYTES, decode_frame};
 use tokio::io::{AsyncRead, AsyncReadExt};
 use tokio::sync::mpsc;
 

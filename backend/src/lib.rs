@@ -9,8 +9,8 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use teamarness_package_protocol::JsonValue;
-use teamarness_package_sdk::{Backend, BackendError, BackendRequest, Package};
+use cloudless_package_protocol::JsonValue;
+use cloudless_package_sdk::{Backend, BackendError, BackendRequest, Package};
 
 pub const GRID_WIDTH: usize = 16;
 pub const GRID_HEIGHT: usize = 12;
@@ -164,7 +164,7 @@ pub struct GeneratedBackend {
 }
 
 impl GeneratedBackend {
-    pub async fn serve() -> Result<(), teamarness_package_sdk::SdkError> {
+    pub async fn serve() -> Result<(), cloudless_package_sdk::SdkError> {
         Package::builder(Arc::new(Self::default())).serve().await
     }
 

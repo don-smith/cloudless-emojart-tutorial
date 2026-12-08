@@ -2,7 +2,7 @@
   "templateVersion": 1,
   "packageProcessProtocol": "1.0",
   "uiHostVersion": 1,
-  "sdkSource": "vendored-from-teamarness-checkout",
+  "sdkSource": "vendored-from-cloudless-checkout",
   "sdkUpgrade": "unsupported-in-place",
   "requestNamespace": "emojart"
 }

@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use teamarness_package_protocol::{Frame, JsonValue, MAX_WRITER_BYTES, encode_frame};
+use cloudless_package_protocol::{Frame, JsonValue, MAX_WRITER_BYTES, encode_frame};
 use tokio::io::{AsyncWrite, AsyncWriteExt};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore, mpsc};
 

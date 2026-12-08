@@ -3,7 +3,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use teamarness_package_protocol::JsonValue;
+use cloudless_package_protocol::JsonValue;
 use tokio::sync::{Mutex, oneshot};
 
 use crate::priority_writer::PriorityWriter;

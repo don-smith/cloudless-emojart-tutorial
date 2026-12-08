@@ -1,9 +1,9 @@
 {
-  "name": "teamarness-generated-package-project",
+  "name": "cloudless-generated-package-project",
   "version": "0.1.0",
   "private": true,
   "license": "MIT OR Apache-2.0",
-  "workspaces": ["ui", "vendor/teamarness/package-ui-sdk"],
+  "workspaces": ["ui", "vendor/cloudless/package-ui-sdk"],
   "scripts": {
     "build": "cargo build --release --locked && npm --workspace generated-package-ui run build && node scripts/assemble-package.mjs",
     "typecheck": "cargo check --workspace --locked && npm --workspace generated-package-ui run typecheck",

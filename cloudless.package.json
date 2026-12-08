@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "identity": "dev.teamarness.emojart",
+  "identity": "team.cloudless.emojart",
   "version": "1.0.0",
   "presentation": { "displayName": "Emojart" },
   "protocol": { "major": 1, "minMinor": 0, "maxMinor": 0 },
   "backends": [{
     "target": "aarch64-apple-darwin",
-    "path": "backend/teamarness-generated-package-backend-aarch64-apple-darwin",
+    "path": "backend/cloudless-generated-package-backend-aarch64-apple-darwin",
     "size": 0,
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
   }],

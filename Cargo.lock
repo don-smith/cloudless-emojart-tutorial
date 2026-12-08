@@ -142,17 +142,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "teamarness-generated-package-backend"
+name = "cloudless-generated-package-backend"
 version = "0.1.0"
 dependencies = [
  "serde_json",
- "teamarness-package-protocol",
- "teamarness-package-sdk",
+ "cloudless-package-protocol",
+ "cloudless-package-sdk",
  "tokio",
 ]
 
 [[package]]
-name = "teamarness-package-protocol"
+name = "cloudless-package-protocol"
 version = "0.1.0"
 dependencies = [
  "base64",
@@ -161,10 +161,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "teamarness-package-sdk"
+name = "cloudless-package-sdk"
 version = "0.1.0"
 dependencies = [
- "teamarness-package-protocol",
+ "cloudless-package-protocol",
  "tokio",
 ]
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PackageClient, PackageMountContext } from "@teamarness/package-ui-sdk";
+import type { PackageClient, PackageMountContext } from "@cloudless/package-ui-sdk";
 import { mount } from "./index";
 
 type Request = { operation: string; payload: unknown };

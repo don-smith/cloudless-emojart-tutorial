@@ -3,12 +3,12 @@ import { chmod, mkdir, readFile, rm, writeFile, cp } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const manifestPath = join(root, "teamarness.package.json");
+const manifestPath = join(root, "cloudless.package.json");
 
 export async function assemblePackage({ projectRoot = root } = {}) {
-  const manifestFile = join(projectRoot, "teamarness.package.json");
+  const manifestFile = join(projectRoot, "cloudless.package.json");
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
-  const backendSource = join(projectRoot, "target/release/teamarness-generated-package-backend");
+  const backendSource = join(projectRoot, "target/release/cloudless-generated-package-backend");
   const uiSource = join(projectRoot, "ui/dist/index.js");
   const contractSource = join(projectRoot, "ui-contract.json");
   const destination = join(projectRoot, "dist", manifest.identity);
@@ -29,7 +29,7 @@ export async function assemblePackage({ projectRoot = root } = {}) {
   await chmod(join(destination, backendPath), 0o700);
   await writeFile(join(destination, manifest.ui.entrypoint.path), ui, { mode: 0o600 });
   await writeFile(join(destination, manifest.ui.contract.path), contract, { mode: 0o600 });
-  await writeFile(join(destination, "teamarness.package.json"), `${JSON.stringify(manifest, null, 2)}\n`, { mode: 0o600 });
+  await writeFile(join(destination, "cloudless.package.json"), `${JSON.stringify(manifest, null, 2)}\n`, { mode: 0o600 });
   return destination;
 }
 

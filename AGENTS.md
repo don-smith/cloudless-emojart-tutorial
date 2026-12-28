@@ -33,7 +33,7 @@ Package UI
 
 `ui-contract.json` defines the requests that may cross this path. Treat it as the shared boundary between the UI and Backend. Change the contract before implementing a new request on either side.
 
-The current foundation proves this path with `emojart.read`. It has one Backend, one bundled ESM UI entrypoint, one UI contract, no UI assets, no subscriptions, and no Semantic Capabilities. It targets `aarch64-apple-darwin`.
+The current foundation proves this path with `emojart.read`. It has one Backend, one bundled ESM UI entrypoint, one UI contract, no UI assets, no subscriptions, and no Semantic Capabilities. A native build assembles exactly one Backend for `aarch64-apple-darwin` or `x86_64-unknown-linux-gnu`.
 
 ## Project map
 

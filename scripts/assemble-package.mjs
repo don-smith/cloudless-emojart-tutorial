@@ -1,14 +1,13 @@
 import { createHash } from "node:crypto";
-import { chmod, mkdir, readFile, rm, writeFile, cp } from "node:fs/promises";
+import { chmod, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const root = new URL("..", import.meta.url).pathname;
-const manifestPath = join(root, "cloudless.package.json");
-
-export async function assemblePackage({ projectRoot = root } = {}) {
+export async function assemblePackage({ projectRoot, target, backendSource }) {
   const manifestFile = join(projectRoot, "cloudless.package.json");
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
-  const backendSource = join(projectRoot, "target/release/cloudless-generated-package-backend");
+  const entry = manifest.backends.find((candidate) => candidate.target === target);
+  if (!entry) throw new Error(`Unsupported Backend target: ${target}`);
+  manifest.backends = [entry];
   const uiSource = join(projectRoot, "ui/dist/index.js");
   const contractSource = join(projectRoot, "ui-contract.json");
   const destination = join(projectRoot, "dist", manifest.identity);
@@ -35,8 +34,4 @@ export async function assemblePackage({ projectRoot = root } = {}) {
 
 function digest(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
-}
-
-if (process.argv[1] === new URL(import.meta.url).pathname) {
-  await assemblePackage();
 }

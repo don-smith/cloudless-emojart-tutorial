@@ -14,7 +14,7 @@ By the end, you will have:
 - a built Package Directory that Cloudless can admit; and
 - saved art that belongs to one Workspace and survives an application restart.
 
-This guide uses Apple silicon macOS, Rust 1.96 or newer, and Node.js 24 or newer. The current Package target is `aarch64-apple-darwin`.
+This guide uses Apple silicon macOS, Rust 1.96 or newer, and Node.js 24 or newer. The walkthrough uses `aarch64-apple-darwin`. The finished example in this repository also builds natively for `x86_64-unknown-linux-gnu`.
 
 ## Start with the finished experience
 
@@ -376,7 +376,7 @@ Emojart is still installation-local. A later guide can cover application distrib
 - **Emojart is refused at install.** The Shell names the failed rule, and nothing is registered. Run `npm run validate:dist` in the Emojart project for the same verdict, fix the cause, rebuild, and install again.
 - **Emojart appears under Needs attention on this device, or reports `artifact_changed`.** Run `npm run build` in the Emojart project, then select **Reload** on its Package page. Do not modify assembled files after the build.
 - **Invalid UI contract.** Run `npm run validate`: it applies the same rules Package Admission does and names the rule and the JSON pointer that failed. Keep request names and payloads aligned across `ui-contract.json`, the Backend, `ui/src/contract.generated.ts`, and the UI. Preserve an empty `subscriptions` object.
-- **Unsupported target.** This guide supports `aarch64-apple-darwin` only.
+- **Unsupported target.** Use the native toolchain for your target. The finished example supports Apple Silicon macOS and x86_64 GNU/Linux; a newly generated scaffold can have a different target list.
 - **Saved art is missing in another Workspace.** That is expected. Package data is scoped to one Installation, Workspace, and Package identity.
 - **A vendored SDK fix is missing.** Generated SDK copies do not update automatically. `cloudless-authoring.json` records the checkout revision and a digest per vendored tree, `npm run check:vendor` fails when a vendored file has been edited, and `npm run create:package -- --vendor-report <project>` run from a Cloudless checkout compares that project with the current checkout without changing it. There is no supported in-place upgrade policy yet.
 

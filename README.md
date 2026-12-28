@@ -21,7 +21,7 @@ npm test
 npm run build
 ```
 
-`npm run build` compiles the Backend and UI and assembles `dist/team.cloudless.emojart/`, including final sizes, lowercase SHA-256 digests, and restricted file modes. The generated manifest is request-only and declares no capabilities, assets, subscriptions, networking, Workspace enablement, sharing, or collaboration.
+`npm run build` selects the native Rust target (`aarch64-apple-darwin` or `x86_64-unknown-linux-gnu`), compiles the Backend and UI and assembles `dist/team.cloudless.emojart/`, including final sizes, lowercase SHA-256 digests, and restricted file modes. The generated manifest is request-only and declares no capabilities, assets, subscriptions, networking, Workspace enablement, sharing, or collaboration.
 
 ## Authoring provenance
 
